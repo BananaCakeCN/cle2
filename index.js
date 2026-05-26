@@ -1,5 +1,19 @@
 const tripData = [
     {
+        date: "2026/10/26-2026/11/01",
+        center: [22.4199, 113.9406],
+        zoom: 12,
+        activities: [
+            {
+                transportation: false,
+                time: "2026/10/26 - 2026/11/01",
+                description: "Greater Bay Area",
+                cost: "Total $CAD 3936.13",
+                transport: "Plane, ferry, metro, railway",
+                coord: [22.4, 114]
+            }
+        ]
+    },{
         date: "2026/10/26",
         center: [49.192, -123.180],
         zoom: 12,
@@ -688,7 +702,7 @@ function clearMap() {
 function renderDay(index) {
     clearMap();
     const data = tripData[index];
-    document.getElementById("dayTitle").innerText = 'Day ' + (index + 1) + ' (' + data.date + ')';
+    document.getElementById("dayTitle").innerText = (index == 0 ? 'Trip overview' : 'Day ' + index + ' (' + data.date + ')');
     const activityList = document.getElementById("activityList");
     activityList.innerHTML = "";
     map.setView(data.center, data.zoom);
